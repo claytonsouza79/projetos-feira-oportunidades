@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>5 - Figurinhas da Copa</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,sans-serif; }
+  body { min-height:100vh; background:linear-gradient(135deg,#065f46,#facc15); padding:20px; }
+  h1 { text-align:center; color:#fff; font-size:32px; margin-bottom:6px; text-shadow:2px 2px 0 #064e3b; }
+  p.sub { text-align:center; color:#fff; margin-bottom:20px; }
+  .controle { text-align:center; margin-bottom:20px; }
+  button { background:#facc15; color:#064e3b; border:none; padding:12px 26px; border-radius:30px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 4px 0 #064e3b; }
+  button:active { transform:translateY(2px); box-shadow:0 2px 0 #064e3b; }
+  #status { color:#fff; margin-top:12px; font-weight:bold; }
+  .album { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; max-width:700px; margin:0 auto; }
+  .fig { aspect-ratio:3/4; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px; text-align:center; color:#fff; font-weight:bold; font-size:13px; box-shadow:0 4px 10px rgba(0,0,0,.3); transition:transform .3s; }
+  .fig.vazio { background:rgba(255,255,255,.15); color:rgba(255,255,255,.4); border:2px dashed rgba(255,255,255,.3); }
+  .fig.nova { animation:pop .5s; }
+  @keyframes pop { 0%{transform:scale(0) rotate(-180deg);} 100%{transform:scale(1) rotate(0);} }
+  .flag { font-size:36px; margin-bottom:6px; }
+</style>
+</head>
+<body>
+  <h1>⚽ Álbum da Copa</h1>
+  <p class="sub">Abra pacotinhos e complete sua coleção!</p>
+  <div class="controle">
+    <button onclick="abrir()">📦 Abrir Pacotinho</button>
+    <p id="status">Coletadas: 0 / 12</p>
+  </div>
+  <div class="album" id="album"></div>
+<script>
+  const times = [
+    {n:'Brasil',f:'🇧🇷',c:'#facc15'},{n:'Argentina',f:'🇦🇷',c:'#38bdf8'},
+    {n:'França',f:'🇫🇷',c:'#1e3a8a'},{n:'Alemanha',f:'🇩🇪',c:'#1f2937'},
+    {n:'Espanha',f:'🇪🇸',c:'#dc2626'},{n:'Portugal',f:'🇵🇹',c:'#16a34a'},
+    {n:'Inglaterra',f:'🏴',c:'#7c3aed'},{n:'Itália',f:'🇮🇹',c:'#0ea5e9'},
+    {n:'Japão',f:'🇯🇵',c:'#ef4444'},{n:'México',f:'🇲🇽',c:'#15803d'},
+    {n:'Croácia',f:'🇭🇷',c:'#be123c'},{n:'Holanda',f:'🇳🇱',c:'#ea580c'}
+  ];
+  const album = document.getElementById('album');
+  const colecao = new Array(times.length).fill(false);
+  function render(idxNovo = -1){
+    album.innerHTML = '';
+    times.forEach((t,i) => {
+      const d = document.createElement('div');
+      if(colecao[i]){
+        d.className = 'fig' + (i === idxNovo ? ' nova' : '');
+        d.style.background = `linear-gradient(135deg,${t.c},#000)`;
+        d.innerHTML = `<div class="flag">${t.f}</div>${t.n}`;
+      } else {
+        d.className = 'fig vazio'; d.textContent = '?';
+      }
+      album.appendChild(d);
+    });
+    const total = colecao.filter(Boolean).length;
+    document.getElementById('status').textContent = `Coletadas: ${total} / ${times.length}` + (total === times.length ? ' 🏆 COMPLETO!' : '');
+  }
+  function abrir(){
+    const i = Math.floor(Math.random() * times.length);
+    const repetida = colecao[i];
+    colecao[i] = true;
+    render(i);
+    if(repetida) document.getElementById('status').textContent += ' (repetida!)';
+  }
+  render();
+</script>
+</body>
+</html>

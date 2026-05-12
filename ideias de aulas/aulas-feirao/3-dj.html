@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>3 - DJ Discoteca</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,sans-serif; }
+  body { min-height:100vh; background:#000; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; overflow:hidden; }
+  h1 { font-size:36px; margin-bottom:8px; background:linear-gradient(90deg,#f0f,#0ff,#ff0); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  p { color:#888; margin-bottom:25px; }
+  .pads { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:500px; width:100%; }
+  .pad { aspect-ratio:1; border-radius:14px; background:#222; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; cursor:pointer; user-select:none; transition:transform .08s; border:2px solid #333; }
+  .pad:active, .pad.on { transform:scale(.92); box-shadow:0 0 30px currentColor; }
+  #pista { position:fixed; inset:0; pointer-events:none; transition:background .15s; z-index:-1; opacity:.4; }
+</style>
+</head>
+<body>
+  <div id="pista"></div>
+  <h1>🎧 DJ MIXER</h1>
+  <p>Clique nos pads ou use as teclas A S D F G H J K</p>
+  <div class="pads" id="pads"></div>
+<script>
+  const teclas = ['A','S','D','F','G','H','J','K'];
+  const cores  = ['#f0f','#0ff','#ff0','#0f0','#f80','#08f','#f08','#fff'];
+  const notas  = [261,293,329,349,392,440,493,523]; // C D E F G A B C
+  const pads = document.getElementById('pads');
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+
+  function tocar(i){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type='sawtooth'; o.frequency.value = notas[i];
+    g.gain.setValueAtTime(.25, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .4);
+    o.connect(g).connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + .4);
+    document.getElementById('pista').style.background = cores[i];
+    const el = pads.children[i]; el.classList.add('on');
+    setTimeout(()=>el.classList.remove('on'),120);
+  }
+  teclas.forEach((t,i) => {
+    const d = document.createElement('div');
+    d.className='pad'; d.textContent = t;
+    d.style.color = cores[i];
+    d.onclick = () => tocar(i);
+    pads.appendChild(d);
+  });
+  document.addEventListener('keydown', e => {
+    const i = teclas.indexOf(e.key.toUpperCase());
+    if(i >= 0) tocar(i);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>⚽ Placar Interativo — Aula Web Design</title>
+  <style>
+    /* ── RESET E FUNDO ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Impact, 'Arial Narrow', Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,150,50,0.4), transparent 70%),
+        linear-gradient(180deg, #001a00 0%, #000d00 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Padrão de grama no fundo */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0,100,30,0.08) 0px, rgba(0,100,30,0.08) 40px,
+        rgba(0,80,20,0.08) 40px, rgba(0,80,20,0.08) 80px
+      );
+      pointer-events: none;
+    }
+
+    /* ── CABEÇALHO ── */
+    .hero { text-align: center; max-width: 600px; position: relative; z-index: 1; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 4px;
+      background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4);
+      color: #4ade80; font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .ao-vivo {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.8rem; border-radius: 4px;
+      background: #dc2626; color: #fff; font-size: 0.75rem; letter-spacing: 0.1em;
+      margin-bottom: 1rem; margin-left: 0.5rem;
+    }
+    .ponto-vivo {
+      width: 7px; height: 7px; border-radius: 50%; background: #fff;
+      animation: blink 1s ease-in-out infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+    .lead { color: #4ade80; font-size: 0.9rem; font-family: 'Courier New', monospace; }
+
+    /* ── PLACAR PRINCIPAL ── */
+    .placar {
+      width: min(400px, 92vw);
+      border-radius: 16px;
+      background: rgba(0,20,0,0.9);
+      border: 2px solid rgba(34,197,94,0.3);
+      box-shadow: 0 0 50px rgba(0,200,80,0.2), 0 20px 60px rgba(0,0,0,0.7);
+      overflow: hidden;
+      position: relative; z-index: 1;
+    }
+
+    /* ── BARRA DE STATUS DO JOGO ── */
+    .status-jogo {
+      background: #166534;
+      padding: 0.6rem 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.85rem;
+      font-family: 'Courier New', monospace;
+    }
+    .status-jogo span { color: #86efac; }
+    .tempo-jogo { font-size: 1.1rem; font-weight: bold; color: #fff; }
+
+    /* ── CONFRONTO: DOIS TIMES ── */
+    .confronto {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      gap: 1rem;
+    }
+
+    /* Time */
+    .time { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .escudo { font-size: 3.5rem; cursor: pointer; transition: transform 0.15s; }
+    .escudo:active { transform: scale(1.3); }
+    .nome-time { font-size: 0.9rem; color: #86efac; letter-spacing: 0.05em; text-align: center; }
+
+    /* Placar central (gols) */
+    .gols {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .num-gol {
+      font-size: 4rem; font-weight: 900; min-width: 60px;
+      text-align: center; line-height: 1;
+      text-shadow: 0 0 20px rgba(255,255,100,0.5);
+    }
+    .vs { color: #4ade80; font-size: 1.2rem; }
+
+    /* ── BOTÕES DE GOL ── */
+    .botoes-gol {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; padding: 0 1.5rem 1.5rem;
+    }
+    .btn-gol {
+      padding: 0.85rem 0.5rem;
+      border: none; border-radius: 8px;
+      font-size: 0.95rem; font-family: Impact, sans-serif;
+      letter-spacing: 0.05em; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-gol:active { transform: scale(0.95); }
+    .btn-gol.casa {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+    }
+    .btn-gol.casa:hover { box-shadow: 0 8px 25px rgba(59,130,246,0.6); transform: translateY(-2px); }
+    .btn-gol.fora {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(239,68,68,0.4);
+    }
+    .btn-gol.fora:hover { box-shadow: 0 8px 25px rgba(239,68,68,0.6); transform: translateY(-2px); }
+
+    /* ── LINHA DO TEMPO DOS GOLS ── */
+    .linha-tempo {
+      padding: 0 1.5rem 1.25rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      max-height: 120px; overflow-y: auto;
+    }
+    .evento {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Courier New', monospace; font-size: 0.8rem; color: #86efac;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } }
+    .evento-icone { font-size: 1rem; }
+    .evento-tempo { color: #4ade80; min-width: 35px; }
+
+    /* ── BOTÃO REINICIAR ── */
+    .btn-reset {
+      display: block; width: calc(100% - 3rem); margin: 0 1.5rem 1.5rem;
+      padding: 0.6rem;
+      background: transparent; border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 6px; color: #4ade80;
+      font-family: 'Courier New', monospace; font-size: 0.8rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-reset:hover { background: rgba(34,197,94,0.08); }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center; max-width: 500px; position: relative; z-index: 1;
+      background: rgba(34,197,94,0.05);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 16px; padding: 2rem;
+    }
+    .cta h3 { font-size: 1.3rem; color: #4ade80; margin-bottom: 0.5rem; font-family: Impact, sans-serif; }
+    .cta p { color: #86efac; margin-bottom: 1.25rem; font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.75rem; border-radius: 6px;
+      background: linear-gradient(120deg, #16a34a, #22c55e);
+      color: #fff; font-weight: 700; text-decoration: none;
+      font-family: Impact, sans-serif; letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 25px rgba(34,197,94,0.4);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(34,197,94,0.6); }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="hero">
+    <div>
+      <span class="badge">Aula Prática · 15 min</span>
+      <span class="ao-vivo"><span class="ponto-vivo"></span> AO VIVO</span>
+    </div>
+    <h1>⚽ Placar Interativo</h1>
+    <p class="lead">// Clique nos escudos e nos botões para marcar gols! Muda o tema como quiser.</p>
+  </header>
+
+  <!-- PLACAR -->
+  <div class="placar">
+
+    <!-- Barra de status do jogo -->
+    <div class="status-jogo">
+      <span>🏆 Campeonato Brasileiro</span>   <!-- ← TROQUE O CAMPEONATO -->
+      <span class="tempo-jogo" id="tempo">45'</span>    <!-- ← TEMPO DO JOGO -->
+      <span>⚽ Rodada 12</span>                 <!-- ← TROQUE A RODADA -->
+    </div>
+
+    <!-- Confronto: Time Casa × Time Fora -->
+    <div class="confronto">
+
+      <!-- Time da casa -->
+      <div class="time">
+        <span class="escudo" id="escudo-casa" title="Clique para marcar gol!">🔵</span>  <!-- ← TROQUE O EMOJI DO TIME -->
+        <span class="nome-time">FLAMENGO</span>   <!-- ← TROQUE O NOME DO TIME -->
+      </div>
+
+      <!-- Placar (números de gol) -->
+      <div class="gols">
+        <span class="num-gol" id="gol-casa">0</span>
+        <span class="vs">×</span>
+        <span class="num-gol" id="gol-fora">0</span>
+      </div>
+
+      <!-- Time de fora -->
+      <div class="time">
+        <span class="escudo" id="escudo-fora" title="Clique para marcar gol!">🔴</span>  <!-- ← TROQUE O EMOJI DO TIME -->
+        <span class="nome-time">PALMEIRAS</span>    <!-- ← TROQUE O NOME DO TIME -->
+      </div>
+
+    </div>
+
+    <!-- Botões de adicionar gol -->
+    <div class="botoes-gol">
+      <button class="btn-gol casa" id="btn-casa">⚽ GOL FLAMENGO</button>   <!-- ← TROQUE O NOME -->
+      <button class="btn-gol fora" id="btn-fora">⚽ GOL PALMEIRAS</button>  <!-- ← TROQUE O NOME -->
+    </div>
+
+    <!-- Linha do tempo dos gols (fica vazia no início) -->
+    <div class="linha-tempo" id="linha-tempo"></div>
+
+    <!-- Botão de reiniciar -->
+    <button class="btn-reset" id="btn-reset">↺ Reiniciar placar</button>
+
+  </div>
+
+  <!-- SEÇÃO DE MATRÍCULA -->
+  <section class="cta">
+    <h3>CURTIU? VOCÊ PODE CRIAR ISSO!</h3>
+    <p>Mais detalhes acesse nossa página <a href="https://www.vocacao.org.br" style="color:#4ade80">Vocação.</a></p>
+    <a class="btn" href="#" target="_blank">LINK PARA MATRÍCULAS →</a>
+  </section>
+
+  <script>
+    // ── JAVASCRIPT: Placar interativo ──
+
+    let golsCasa = 0;
+    let golsFora = 0;
+    let minuto = 45; // minuto atual do jogo
+
+    const elCasa = document.getElementById('gol-casa');
+    const elFora = document.getElementById('gol-fora');
+    const elTempo = document.getElementById('tempo');
+    const linhaTempo = document.getElementById('linha-tempo');
+
+    // Função para adicionar um evento na linha do tempo
+    function adicionarEvento(time, emoji) {
+      minuto++; // avança o relógio
+      elTempo.textContent = minuto + "'";
+
+      const evento = document.createElement('div');
+      evento.className = 'evento';
+      evento.innerHTML = `
+        <span class="evento-icone">${emoji}</span>
+        <span class="evento-tempo">${minuto}'</span>
+        <span>${time} marcou!</span>
+      `;
+
+      // Adiciona o evento no topo da lista
+      linhaTempo.prepend(evento);
+    }
+
+    // Gol do time da casa (botão e escudo)
+    function marcarCasa() {
+      golsCasa++;
+      elCasa.textContent = golsCasa;
+      adicionarEvento('FLAMENGO', '⚽'); // ← TROQUE O NOME AQUI TAMBÉM
+    }
+
+    // Gol do time de fora (botão e escudo)
+    function marcarFora() {
+      golsFora++;
+      elFora.textContent = golsFora;
+      adicionarEvento('PALMEIRAS', '⚽'); // ← TROQUE O NOME AQUI TAMBÉM
+    }
+
+    // Conecta os botões e os escudos às funções
+    document.getElementById('btn-casa').addEventListener('click', marcarCasa);
+    document.getElementById('btn-fora').addEventListener('click', marcarFora);
+    document.getElementById('escudo-casa').addEventListener('click', marcarCasa);
+    document.getElementById('escudo-fora').addEventListener('click', marcarFora);
+
+    // Botão de reiniciar
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      golsCasa = 0; golsFora = 0; minuto = 45;
+      elCasa.textContent = '0'; elFora.textContent = '0';
+      elTempo.textContent = "45'";
+      linhaTempo.innerHTML = ''; // limpa os eventos
+    });
+  </script>
+
+</body>
+</html>

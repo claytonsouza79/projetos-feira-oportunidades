@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Rimas - Batalha</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+  body{min-height:100vh;background:radial-gradient(circle at 20% 20%,#1a1a2e,#000);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+  .box{max-width:500px;width:100%;text-align:center}
+  h1{font-size:42px;background:linear-gradient(90deg,#ff006e,#ffbe0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+  p.sub{color:#888;margin-bottom:30px;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+  .mic{font-size:80px;margin:20px;animation:pulse 1.5s infinite}
+  @keyframes pulse{50%{transform:scale(1.15)}}
+  .verso{background:rgba(255,0,110,.1);border:2px solid #ff006e;border-radius:15px;padding:25px;font-size:22px;line-height:1.8;min-height:160px;margin-bottom:20px;font-weight:600}
+  button{background:linear-gradient(90deg,#ff006e,#8338ec);color:#fff;border:0;padding:18px 40px;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:2px;box-shadow:0 8px 20px rgba(255,0,110,.4)}
+  button:active{transform:scale(.95)}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>RIMA NA HORA</h1>
+    <p class="sub">batalha de mc</p>
+    <div class="mic">🎤</div>
+    <div class="verso" id="verso">Aperta o botão e solta o verso!</div>
+    <button onclick="rimar()">Soltar Rima</button>
+  </div>
+<script>
+  const inicios=["Eu venho da quebrada","No beat eu mando ver","Minha mente é arte","Da rua pro mundo","Sou favela com fé"];
+  const meios=["com flow afiado","sem medo de errar","na batida certeira","com rima na ponta","representando geral"];
+  const fins=["e o respeito é meu troféu 👑","ninguém vai me parar 🔥","o jogo eu vou virar 🎯","minha história vou contar 📖","e a vitória vou levar 🏆"];
+  const r=a=>a[Math.floor(Math.random()*a.length)];
+  function rimar(){
+    document.getElementById('verso').innerHTML=`${r(inicios)},<br>${r(meios)},<br>${r(fins)}`;
+  }
+</script>
+</body>
+</html>

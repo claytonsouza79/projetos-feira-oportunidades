@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slot Machine 🎰</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(800px 400px at 50% 10%, rgba(255,215,0,0.3), transparent 60%),
+        linear-gradient(180deg, #2d0036, #06000d);
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(120deg, #ffd700, #ff007a);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+
+    .maquina {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: linear-gradient(180deg, #1a0033, #0a0019);
+      border: 4px solid #ffd700;
+      border-radius: 22px;
+      box-shadow: 0 25px 60px -10px rgba(255,215,0,0.4);
+    }
+    .rolo {
+      width: 100px; height: 130px;
+      background: #fff;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 4rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .rolo.girando span {
+      animation: girar 0.08s linear infinite;
+    }
+    @keyframes girar {
+      0%   { transform: translateY(-30px); }
+      100% { transform: translateY(30px); }
+    }
+
+    button {
+      margin-top: 2rem;
+      font-size: 1.3rem; font-weight: 800;
+      padding: 1rem 2.5rem;
+      border: none; border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(120deg, #ff007a, #ffd700);
+      color: #1a0033;
+      box-shadow: 0 12px 30px -8px rgba(255,0,122,0.7);
+      transition: transform .15s;
+    }
+    button:hover { transform: scale(1.05); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      min-height: 2em;
+      text-align: center;
+    }
+    .ganhou { color: #ffd700; animation: pulsa 0.6s ease infinite alternate; }
+    @keyframes pulsa { to { transform: scale(1.1); } }
+  </style>
+</head>
+<body>
+  <div style="text-align:center">
+    <h1>🎰 Slot da Sorte</h1>
+    <div class="maquina">
+      <div class="rolo" id="r1"><span>🍒</span></div>
+      <div class="rolo" id="r2"><span>🍋</span></div>
+      <div class="rolo" id="r3"><span>⭐</span></div>
+    </div>
+    <button id="btn">GIRAR</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    const emojis = ['🍒','🍋','⭐','🍉','🔔','💎','7️⃣'];
+    const rolos = [document.getElementById('r1'), document.getElementById('r2'), document.getElementById('r3')];
+    const btn = document.getElementById('btn');
+    const msg = document.getElementById('msg');
+
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      msg.textContent = '';
+      msg.className = 'msg';
+      const sorteio = rolos.map(() => emojis[Math.floor(Math.random() * emojis.length)]);
+
+      rolos.forEach(r => r.classList.add('girando'));
+
+      rolos.forEach((rolo, i) => {
+        setTimeout(() => {
+          rolo.classList.remove('girando');
+          rolo.querySelector('span').textContent = sorteio[i];
+
+          if (i === 2) {
+            if (sorteio[0] === sorteio[1] && sorteio[1] === sorteio[2]) {
+              msg.textContent = '🎉 JACKPOT! Você ganhou! 🎉';
+              msg.classList.add('ganhou');
+            } else {
+              msg.textContent = 'Tente de novo! 🍀';
+            }
+            btn.disabled = false;
+          }
+        }, 800 + i * 600);
+      });
+    });
+  </script>
+</body>
+</html>

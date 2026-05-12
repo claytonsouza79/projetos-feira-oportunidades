@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>2 - Game: Pega o Alvo</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,sans-serif; }
+  body { min-height:100vh; background:#0f172a; color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; }
+  h1 { color:#22d3ee; margin-bottom:10px; }
+  .info { display:flex; gap:30px; margin-bottom:15px; font-size:18px; }
+  .info span { color:#facc15; font-weight:bold; }
+  #area { position:relative; width:90vw; max-width:500px; height:400px; background:#1e293b; border:2px solid #22d3ee; border-radius:12px; overflow:hidden; cursor:crosshair; }
+  #alvo { position:absolute; width:50px; height:50px; border-radius:50%; background:radial-gradient(circle,#f87171,#dc2626); cursor:pointer; box-shadow:0 0 20px #f87171; transition:transform .1s; }
+  #alvo:hover { transform:scale(1.1); }
+  button { margin-top:15px; background:#22d3ee; color:#0f172a; border:none; padding:12px 30px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; }
+  button:hover { background:#67e8f9; }
+</style>
+</head>
+<body>
+  <h1>🎯 Pega o Alvo!</h1>
+  <div class="info">Pontos: <span id="pts">0</span> Tempo: <span id="tempo">15</span>s</div>
+  <div id="area"><div id="alvo"></div></div>
+  <button onclick="iniciar()">Jogar de Novo</button>
+<script>
+  const area = document.getElementById('area');
+  const alvo = document.getElementById('alvo');
+  const pts = document.getElementById('pts');
+  const tempoEl = document.getElementById('tempo');
+  let pontos = 0, tempo = 15, intervalo;
+
+  function mover(){
+    const x = Math.random() * (area.clientWidth - 50);
+    const y = Math.random() * (area.clientHeight - 50);
+    alvo.style.left = x + 'px';
+    alvo.style.top = y + 'px';
+  }
+  alvo.addEventListener('click', () => {
+    pontos++; pts.textContent = pontos; mover();
+  });
+  function iniciar(){
+    pontos = 0; tempo = 15; pts.textContent = 0; tempoEl.textContent = tempo;
+    alvo.style.display = 'block'; mover();
+    clearInterval(intervalo);
+    intervalo = setInterval(() => {
+      tempo--; tempoEl.textContent = tempo;
+      if(tempo <= 0){
+        clearInterval(intervalo);
+        alvo.style.display = 'none';
+        alert('Fim! Você fez ' + pontos + ' pontos 🏆');
+      }
+    }, 1000);
+  }
+  iniciar();
+</script>
+</body>
+</html>

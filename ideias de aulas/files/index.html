@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎵 Card Musical — Aula Web Design</title>
+  <style>
+    /* ── RESET E FUNDO ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Trebuchet MS', sans-serif;
+      color: #fff;
+      background: linear-gradient(160deg, #0a0a1a 0%, #1a0533 50%, #0d1a2e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* ── TÍTULO DA PÁGINA ── */
+    .hero { text-align: center; max-width: 600px; }
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(138, 43, 226, 0.2);
+      border: 1px solid rgba(138, 43, 226, 0.5);
+      color: #bf5fff;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.75rem; }
+    .grad {
+      background: linear-gradient(90deg, #a855f7, #ec4899, #06b6d4);
+      background-size: 200%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradShift 4s linear infinite;
+    }
+    @keyframes gradShift { to { background-position: 200% center; } }
+    .lead { color: #94a3b8; font-size: 1rem; }
+
+    /* ── CARD PRINCIPAL ── */
+    .card {
+      width: min(340px, 90vw);
+      border-radius: 24px;
+      padding: 1.5rem;
+      background: linear-gradient(145deg, #1e1040, #0f0826);
+      border: 1px solid rgba(138, 43, 226, 0.4);
+      box-shadow: 0 0 40px rgba(138, 43, 226, 0.3), 0 20px 60px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 60px rgba(168, 85, 247, 0.5), 0 30px 80px rgba(0,0,0,0.7);
+    }
+
+    /* ── CAPA DO ÁLBUM ── */
+    .album-cover {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Disco giratório dentro da capa */
+    .disco {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(#111 0deg 10deg, #333 10deg 20deg);
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      animation: girar 3s linear infinite paused;
+    }
+    .disco::after { /* buraco do disco */
+      content: '';
+      position: absolute;
+      inset: 45%;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .card:hover .disco { animation-play-state: running; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* ── INFORMAÇÕES DA MÚSICA ── */
+    .info { display: flex; justify-content: space-between; align-items: center; }
+    .info h2 { font-size: 1.1rem; font-weight: 800; }
+    .info span { color: #a78bfa; font-size: 0.85rem; }
+    .artista { color: #94a3b8; font-size: 0.9rem; }
+
+    /* ── EQUALIZADOR ANIMADO ── */
+    .eq {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 40px;
+      padding: 0 0.25rem;
+    }
+    .barra {
+      flex: 1;
+      background: linear-gradient(to top, #7c3aed, #ec4899);
+      border-radius: 3px;
+      animation: pulsar 0.6s ease-in-out infinite alternate;
+    }
+    /* Cada barra tem um atraso diferente para criar o efeito de onda */
+    .barra:nth-child(1) { animation-delay: 0.0s; --h: 60%; }
+    .barra:nth-child(2) { animation-delay: 0.1s; --h: 90%; }
+    .barra:nth-child(3) { animation-delay: 0.2s; --h: 40%; }
+    .barra:nth-child(4) { animation-delay: 0.3s; --h: 80%; }
+    .barra:nth-child(5) { animation-delay: 0.0s; --h: 55%; }
+    .barra:nth-child(6) { animation-delay: 0.15s; --h: 95%; }
+    .barra:nth-child(7) { animation-delay: 0.25s; --h: 45%; }
+    .barra:nth-child(8) { animation-delay: 0.05s; --h: 75%; }
+    .barra:nth-child(9) { animation-delay: 0.2s; --h: 50%; }
+    .barra:nth-child(10) { animation-delay: 0.1s; --h: 85%; }
+    @keyframes pulsar {
+      from { height: 15%; }
+      to   { height: var(--h); }
+    }
+
+    /* ── BARRA DE PROGRESSO ── */
+    .progresso-container {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .barra-prog {
+      flex: 1; height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .barra-prog-fill {
+      height: 100%;
+      width: 35%; /* ← ALTERE ESTE VALOR PARA MUDAR O PROGRESSO */
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      border-radius: 99px;
+      transition: width 0.3s;
+    }
+    .tempo { font-size: 0.75rem; color: #64748b; }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center; max-width: 500px;
+      background: rgba(138, 43, 226, 0.07);
+      border: 1px solid rgba(138, 43, 226, 0.2);
+      border-radius: 20px; padding: 2rem;
+    }
+    .cta h3 { font-size: 1.3rem; color: #a855f7; margin-bottom: 0.5rem; }
+    .cta p { color: #94a3b8; margin-bottom: 1.25rem; font-size: 0.95rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #7c3aed, #ec4899);
+      color: #fff; font-weight: 700; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(124, 58, 237, 0.7); }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="hero">
+    <span class="badge">Aula Prática · 15 min</span>
+    <h1>Crie seu <span class="grad">Card Musical</span><br>em 15 minutos</h1>
+    <p class="lead">Passe o mouse para animar e explore o código — é mais simples do que parece! 🎧</p>
+  </header>
+
+  <!-- CARD INTERATIVO -->
+  <div class="card" id="card">
+
+    <!-- Capa com disco -->
+    <div class="album-cover">
+      <div class="disco"></div>
+    </div>
+
+    <!-- Nome e artista -->
+    <div>
+      <div class="info">
+        <h2>Blinding Lights</h2>      <!-- ← TROQUE O NOME DA MÚSICA -->
+        <span>● AO VIVO</span>
+      </div>
+      <p class="artista">The Weeknd</p>  <!-- ← TROQUE O ARTISTA -->
+    </div>
+
+    <!-- Equalizador animado: 10 barras -->
+    <div class="eq">
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+    </div>
+
+    <!-- Barra de progresso -->
+    <div class="progresso-container">
+      <span class="tempo">1:23</span>      <!-- ← TEMPO ATUAL -->
+      <div class="barra-prog">
+        <div class="barra-prog-fill" id="fill"></div>
+      </div>
+      <span class="tempo">3:20</span>      <!-- ← DURAÇÃO TOTAL -->
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO DE MATRÍCULA -->
+  <section class="cta">
+    <h3>Curtiu? Imagina o que você poderá criar!</h3>
+    <p>Mais detalhes acesse nossa página <a href="https://www.vocacao.org.br" style="color:#a855f7">Vocação.</a></p>
+    <a class="btn" href="#" target="_blank">Link para matrículas →</a>
+  </section>
+
+  <script>
+    // ── JAVASCRIPT: Barra de progresso cresce ao clicar ──
+    const fill = document.getElementById('fill');
+    let progresso = 35; // começa em 35%
+
+    document.getElementById('card').addEventListener('click', () => {
+      // A cada clique, avança 10% (volta ao início quando chega no fim)
+      progresso = (progresso + 10) % 110;
+      fill.style.width = progresso + '%';
+    });
+  </script>
+
+</body>
+</html>

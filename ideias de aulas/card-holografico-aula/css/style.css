@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(1200px 600px at 50% 10%, rgba(255, 215, 0, 0.4), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(220, 20, 60, 0.35), transparent 60%),
+    linear-gradient(180deg, #2b0000, #0a0000); /* Dark red for cinema feel */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 1.5rem 5rem;
+  overflow-x: hidden;
+}
+
+.hero {
+   text-align: center;
+   max-width: 720px;
+   }
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.15); /* Popcorn yellow */
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.grad {
+  background: linear-gradient(120deg, #ff0000, #ffd700, #ff8c00, #ff0000); /* Cinema / Popcorn colors */
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shift 6s linear infinite;
+}
+@keyframes shift { to { background-position: 300% 0; } }
+.lead { font-size: 1.1rem; color: #cbd5e1; }
+
+.stage { perspective: 1200px; }
+
+.card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  width: min(360px, 88vw);
+  aspect-ratio: 5 / 7;
+  border-radius: 22px;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #e50914, #b20710 60%, #83050c); /* Netflix/Cinema Red */
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.8),
+    0 0 0 6px #ffd700 inset, /* Golden ticket/popcorn border */
+    0 0 0 10px #ff0000 inset;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.card-shine {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.65), transparent 40%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card-holo {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255,0,0,0.3), rgba(255,215,0,0.3) 10%, rgba(255,140,0,0.3) 20%, rgba(255,0,0,0.3) 30%);
+  background-size: 200% 200%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  opacity: 0.6;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card-top {
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 2;
+}
+.card-top h2 {
+   font-size: 1.5rem; 
+   color: #fff;
+   font-weight: 900;
+   text-shadow: 2px 2px 4px rgba(0,0,0,0.8); 
+  }
+
+.hp {
+  background: #ffd700; color: #000;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+  font-weight: 900; font-size: 0.85rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.card-art {
+  flex: 1;
+  background: linear-gradient(180deg, #111, #000); 
+  border-radius: 14px;
+  display: grid; place-items: center;
+  position: relative; z-index: 2;
+  border: 3px solid #f5f5f2;
+  overflow: hidden;
+}
+.card-art img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+}
+
+.card-bottom {
+  position: relative; z-index: 2;
+  background: rgba(0,0,0,0.6);
+  border-radius: 12px;
+  padding: 0.6rem 0.85rem;
+  color: #f4e005;
+  border: 1px solid rgba(255,215,0,0.3);
+}
+.card-bottom .move {
+  font-weight: 800;
+  font-size: 0.95rem; 
+  color: #ffd700;
+   }
+
+.card-bottom .rare {
+   font-size: 0.8rem; 
+   opacity: 0.9;
+   margin-top: 0.25rem; }
+
+.cta {
+  text-align: center; max-width: 600px;
+  background: rgba(255,0,0,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 20px; padding: 2rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.cta h3 { 
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #ffd700; 
+}
+
+.cta p { 
+  color: #e2e8f0; 
+  margin-bottom: 1.25rem; 
+}
+
+.cta a {
+   color: #ffd700; 
+  }
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #e50914, #ff8c00);
+  color: #fff; font-weight: 700; text-decoration: none;
+  box-shadow: 0 12px 30px -8px rgba(229, 9, 20, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 15px 35px -8px rgba(229, 9, 20, 0.8); 
+  }

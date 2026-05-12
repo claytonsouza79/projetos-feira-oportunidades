@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Várzea FC</title>
+<style>
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0d3b1f,#1a7a3e);font-family:system-ui;color:#fff;display:flex;flex-direction:column;align-items:center;padding:20px;overflow:hidden}
+  h1{font-size:2.5rem;margin:5px;text-shadow:2px 2px 0 #000}
+  .placar{font-size:3rem;font-weight:900;background:#000;padding:8px 30px;border-radius:12px;border:3px solid #ffd700;letter-spacing:8px}
+  .campo{position:relative;width:340px;height:420px;background:repeating-linear-gradient(0deg,#1a7a3e,#1a7a3e 30px,#1f8d47 30px,#1f8d47 60px);border:4px solid #fff;border-radius:8px;margin:20px 0;overflow:hidden}
+  .gol{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:50px;border:4px solid #fff;border-top:0;background:#ffffff15}
+  .goleiro{position:absolute;top:30px;width:60px;height:18px;background:#ffd700;border-radius:6px;left:140px}
+  .bola{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:30px;height:30px;background:radial-gradient(circle at 30% 30%,#fff,#ccc);border-radius:50%;cursor:grab;box-shadow:0 4px 0 #0006}
+  button{padding:14px 40px;border:0;border-radius:30px;background:#ffd700;color:#000;font-weight:900;font-size:1.1rem;cursor:pointer;text-transform:uppercase}
+  .msg{font-size:1.5rem;font-weight:900;height:30px;color:#ffd700;text-shadow:2px 2px 0 #000}
+</style>
+</head>
+<body>
+  <h1>⚽ VÁRZEA FC</h1>
+  <div class="placar"><span id="g">0</span> : <span id="p">0</span></div>
+  <div class="msg" id="msg">Mira e chuta!</div>
+  <div class="campo">
+    <div class="gol"></div>
+    <div class="goleiro" id="gk"></div>
+    <div class="bola" id="b"></div>
+  </div>
+  <button onclick="chutar()">CHUTAR ⚽</button>
+<script>
+  const gk=document.getElementById('gk'),b=document.getElementById('b'),msg=document.getElementById('msg');
+  let gols=0,perdidos=0,gkX=140,dir=1;
+  setInterval(()=>{gkX+=dir*4;if(gkX>220||gkX<60)dir*=-1;gk.style.left=gkX+'px'},40);
+  function chutar(){
+    const alvo=Math.random()*240+20;
+    b.style.transition='all .6s cubic-bezier(.5,-.3,.5,1.3)';
+    b.style.left=alvo+'px';b.style.bottom='320px';b.style.transform='translateX(-50%) scale(.6)';
+    setTimeout(()=>{
+      const acerto=alvo<gkX-20||alvo>gkX+80;
+      if(acerto){gols++;document.getElementById('g').textContent=gols;msg.textContent='GOOOL! 🔥'}
+      else{perdidos++;document.getElementById('p').textContent=perdidos;msg.textContent='Defendeu! 🧤'}
+    },550);
+    setTimeout(()=>{b.style.transition='none';b.style.left='50%';b.style.bottom='30px';b.style.transform='translateX(-50%) scale(1)';msg.textContent='Mira e chuta!'},1800);
+  }
+</script>
+</body>
+</html>

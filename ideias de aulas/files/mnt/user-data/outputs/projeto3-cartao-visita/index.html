@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>💼 Cartão de Visita Digital — Aula Web Design</title>
+  <style>
+    /* ── RESET E FUNDO ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Partículas decorativas no fundo */
+    body::before {
+      content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧';
+      position: fixed; top: 10%; left: 0; right: 0;
+      color: rgba(167, 139, 250, 0.08);
+      font-size: 1.5rem; letter-spacing: 2rem;
+      word-break: break-all;
+      pointer-events: none;
+    }
+
+    /* ── CABEÇALHO ── */
+    .hero { text-align: center; max-width: 600px; position: relative; z-index: 1; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 999px;
+      background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3);
+      color: #a78bfa; font-size: 0.8rem; font-family: 'Courier New', monospace;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 400; margin-bottom: 0.75rem; font-style: italic; }
+    .grad {
+      background: linear-gradient(90deg, #c084fc, #818cf8, #38bdf8);
+      background-size: 200%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gShift 5s linear infinite; font-style: normal; font-weight: 700;
+    }
+    @keyframes gShift { to { background-position: 200% center; } }
+    .lead { color: #94a3b8; font-family: 'Courier New', monospace; font-size: 0.9rem; }
+
+    /* ── CARTÃO DE VISITA ── */
+    .cartao {
+      width: min(380px, 90vw);
+      border-radius: 20px;
+      padding: 2rem;
+      background: linear-gradient(145deg, rgba(30,27,75,0.95), rgba(15,23,42,0.98));
+      border: 1px solid rgba(167,139,250,0.25);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04) inset,
+        0 25px 60px rgba(0,0,0,0.7),
+        0 0 50px rgba(129,140,248,0.1);
+      display: flex; flex-direction: column; gap: 1.5rem;
+      position: relative; z-index: 1;
+      cursor: default;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease;
+    }
+
+    /* ── TOPO: FOTO + NOME ── */
+    .topo { display: flex; gap: 1rem; align-items: center; }
+    .foto {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      border: 2px solid rgba(167,139,250,0.4);
+      box-shadow: 0 0 20px rgba(129,140,248,0.3);
+    }
+    .nome-cargo h2 { font-size: 1.25rem; font-weight: 700; font-style: normal; font-family: Georgia, serif; }
+    .nome-cargo p { color: #a78bfa; font-size: 0.85rem; font-family: 'Courier New', monospace; margin-top: 0.2rem; }
+
+    /* Divisória decorativa */
+    .divisor {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(167,139,250,0.4), transparent);
+    }
+
+    /* ── INFORMAÇÕES DE CONTATO ── */
+    .contatos { display: flex; flex-direction: column; gap: 0.65rem; }
+    .linha-contato {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.5rem 0.75rem; border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer; text-decoration: none; color: inherit;
+    }
+    .linha-contato:hover {
+      background: rgba(129,140,248,0.08);
+      border-color: rgba(129,140,248,0.2);
+    }
+    .icone { font-size: 1rem; width: 20px; text-align: center; }
+    .texto { font-family: 'Courier New', monospace; font-size: 0.85rem; color: #cbd5e1; }
+
+    /* ── HABILIDADES / TAGS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(129,140,248,0.08);
+      border: 1px solid rgba(129,140,248,0.25);
+      color: #a5b4fc; font-size: 0.78rem;
+      font-family: 'Courier New', monospace;
+      transition: background 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .tag:hover { background: rgba(129,140,248,0.2); transform: translateY(-2px); }
+
+    /* ── BOTÃO DE COPIAR ── */
+    .btn-copiar {
+      width: 100%; padding: 0.85rem;
+      background: transparent;
+      border: 1px solid rgba(167,139,250,0.4);
+      border-radius: 10px;
+      color: #a78bfa; font-family: 'Courier New', monospace; font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-copiar:hover {
+      background: rgba(167,139,250,0.1);
+      border-color: rgba(167,139,250,0.7);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center; max-width: 500px; position: relative; z-index: 1;
+      background: rgba(129,140,248,0.05);
+      border: 1px solid rgba(129,140,248,0.15);
+      border-radius: 20px; padding: 2rem;
+    }
+    .cta h3 { font-size: 1.3rem; color: #818cf8; font-style: italic; margin-bottom: 0.5rem; }
+    .cta p { color: #94a3b8; margin-bottom: 1.25rem; font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #818cf8, #c084fc);
+      color: #fff; font-weight: 700; text-decoration: none;
+      font-family: 'Courier New', monospace;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 25px rgba(129,140,248,0.4);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(129,140,248,0.6); }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="hero">
+    <span class="badge">Aula Prática · 15 min</span>
+    <h1>Crie seu <span class="grad">Cartão Digital</span></h1>
+    <p class="lead">// Seu portfólio na palma da mão — edite o código e personalize! 💼</p>
+  </header>
+
+  <!-- CARTÃO DE VISITA -->
+  <div class="cartao" id="cartao">
+
+    <!-- Foto e nome -->
+    <div class="topo">
+      <div class="foto">👩‍💻</div>          <!-- ← TROQUE O EMOJI -->
+      <div class="nome-cargo">
+        <h2>Ana Beatriz Santos</h2>      <!-- ← TROQUE SEU NOME -->
+        <p>UX Designer & Dev Front-end</p>  <!-- ← TROQUE O CARGO -->
+      </div>
+    </div>
+
+    <div class="divisor"></div>
+
+    <!-- Informações de contato -->
+    <div class="contatos">
+
+      <a class="linha-contato" href="mailto:ana@email.com">
+        <span class="icone">📧</span>
+        <span class="texto">ana@email.com</span>    <!-- ← TROQUE O E-MAIL -->
+      </a>
+
+      <a class="linha-contato" href="https://linkedin.com" target="_blank">
+        <span class="icone">💼</span>
+        <span class="texto">linkedin.com/in/anabeatriz</span>  <!-- ← TROQUE O LINK -->
+      </a>
+
+      <a class="linha-contato" href="tel:+5511999999999">
+        <span class="icone">📱</span>
+        <span class="texto">(11) 99999-9999</span>  <!-- ← TROQUE O TELEFONE -->
+      </a>
+
+      <a class="linha-contato" href="https://portfolio.com" target="_blank">
+        <span class="icone">🌐</span>
+        <span class="texto">anabeatriz.dev</span>   <!-- ← TROQUE O SITE -->
+      </a>
+
+    </div>
+
+    <div class="divisor"></div>
+
+    <!-- Habilidades (tags) -->
+    <div class="tags">
+      <span class="tag">HTML & CSS</span>   <!-- ← ADICIONE OU REMOVA TAGS -->
+      <span class="tag">JavaScript</span>
+      <span class="tag">Figma</span>
+      <span class="tag">React</span>
+      <span class="tag">UX Design</span>
+    </div>
+
+    <!-- Botão de copiar contato -->
+    <button class="btn-copiar" id="btn-copiar">📋 Copiar contato</button>
+
+  </div>
+
+  <!-- SEÇÃO DE MATRÍCULA -->
+  <section class="cta">
+    <h3>Curtiu? Imagine o que você vai criar!</h3>
+    <p>Mais detalhes acesse nossa página <a href="https://www.vocacao.org.br" style="color:#818cf8">Vocação.</a></p>
+    <a class="btn" href="#" target="_blank">Link para matrículas →</a>
+  </section>
+
+  <script>
+    // ── JAVASCRIPT 1: Efeito de inclinação ao mover o mouse ──
+    const cartao = document.getElementById('cartao');
+
+    cartao.addEventListener('mousemove', (e) => {
+      const rect = cartao.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotY = ((x / rect.width) - 0.5) * 15;   // inclina até 15°
+      const rotX = ((y / rect.height) - 0.5) * -15;
+      cartao.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+
+    cartao.addEventListener('mouseleave', () => {
+      cartao.style.transform = 'rotateX(0) rotateY(0)';
+    });
+
+    // ── JAVASCRIPT 2: Botão de copiar contato ──
+    const btnCopiar = document.getElementById('btn-copiar');
+
+    btnCopiar.addEventListener('click', () => {
+      // Texto que será copiado
+      const contato = 'Ana Beatriz Santos | ana@email.com | (11) 99999-9999 | anabeatriz.dev';
+
+      // Copia para a área de transferência
+      navigator.clipboard.writeText(contato).then(() => {
+        btnCopiar.textContent = '✅ Copiado com sucesso!';
+        setTimeout(() => { btnCopiar.textContent = '📋 Copiar contato'; }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>

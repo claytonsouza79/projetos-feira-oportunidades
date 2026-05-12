@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dado 3D 🎲</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at 30% 20%, #0a3d2e, #000);
+      perspective: 1000px;
+    }
+    h1 {
+      position: fixed; top: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+    }
+
+    .cena { perspective: 800px; }
+
+    .dado {
+      position: relative;
+      width: 160px; height: 160px;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(.2,1.2,.4,1);
+      cursor: pointer;
+    }
+    .face {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #ffeb3b, #ff9800);
+      border: 4px solid #fff;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+      font-weight: 900;
+      color: #4a1c00;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+    }
+    .f1 { transform: translateZ(80px); }
+    .f2 { transform: rotateY(180deg) translateZ(80px); }
+    .f3 { transform: rotateY(90deg)  translateZ(80px); }
+    .f4 { transform: rotateY(-90deg) translateZ(80px); }
+    .f5 { transform: rotateX(90deg)  translateZ(80px); }
+    .f6 { transform: rotateX(-90deg) translateZ(80px); }
+
+    .resultado {
+      position: fixed; bottom: 3rem; left: 50%; transform: translateX(-50%);
+      font-size: 1.4rem;
+      background: rgba(255,255,255,0.1);
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Clique no dado para rolar</h1>
+  <div class="cena">
+    <div class="dado" id="dado">
+      <div class="face f1">1</div>
+      <div class="face f2">2</div>
+      <div class="face f3">3</div>
+      <div class="face f4">4</div>
+      <div class="face f5">5</div>
+      <div class="face f6">6</div>
+    </div>
+  </div>
+  <div class="resultado" id="res">Resultado: —</div>
+
+  <script>
+    const dado = document.getElementById('dado');
+    const res = document.getElementById('res');
+
+    // ângulos para mostrar cada face de frente
+    const giros = {
+      1: [0, 0],
+      2: [0, 180],
+      3: [0, -90],
+      4: [0, 90],
+      5: [-90, 0],
+      6: [90, 0],
+    };
+
+    dado.addEventListener('click', () => {
+      const sorteio = Math.floor(Math.random() * 6) + 1;
+      const [rx, ry] = giros[sorteio];
+      // adiciona voltas extras pra ficar animado
+      const voltas = 360 * 3;
+      dado.style.transform = `rotateX(${rx + voltas}deg) rotateY(${ry + voltas}deg)`;
+      res.textContent = 'Resultado: ' + sorteio + ' 🎉';
+    });
+  </script>
+</body>
+</html>

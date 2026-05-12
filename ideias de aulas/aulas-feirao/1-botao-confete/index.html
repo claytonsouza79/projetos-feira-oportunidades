@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Botão Mágico de Confete 🎉</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #1a002a, #5b006b, #ff007a);
+      background-size: 300% 300%;
+      animation: bg 8s ease infinite;
+      overflow: hidden;
+    }
+    @keyframes bg { 50% { background-position: 100% 50%; } }
+
+    .wrap { text-align: center; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.5rem; }
+
+    button {
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 1.2rem 2.5rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #1a002a;
+      background: linear-gradient(120deg, #ffd700, #ff8c00, #ff007a);
+      box-shadow: 0 15px 40px -10px rgba(255,0,122,0.7);
+      transition: transform .15s;
+    }
+    button:hover { transform: scale(1.08) rotate(-2deg); }
+    button:active { transform: scale(0.95); }
+
+    .confete {
+      position: fixed;
+      width: 12px; height: 12px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: cair 1.6s ease-out forwards;
+    }
+    @keyframes cair {
+      to { transform: translate(var(--x), 100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Aperte o botão da festa! 🎉</h1>
+    <button id="btn">SOLTAR CONFETE</button>
+  </div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const cores = ['#ffd700', '#ff007a', '#00e5ff', '#7cff00', '#ff8c00'];
+
+    btn.addEventListener('click', () => {
+      for (let i = 0; i < 80; i++) {
+        const c = document.createElement('div');
+        c.className = 'confete';
+        c.style.background = cores[Math.floor(Math.random() * cores.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-20px';
+        c.style.setProperty('--x', (Math.random() * 200 - 100) + 'px');
+        c.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2500);
+      }
+    });
+  </script>
+</body>
+</html>

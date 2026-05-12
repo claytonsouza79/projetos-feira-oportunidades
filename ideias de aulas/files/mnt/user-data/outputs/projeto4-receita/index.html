@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>🍕 Card de Receita — Aula Web Design</title>
+  <style>
+    /* ── RESET E FUNDO ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Georgia', serif;
+      color: #2c1810;
+      background:
+        radial-gradient(800px at 30% 20%, rgba(255,180,100,0.3), transparent 60%),
+        radial-gradient(600px at 80% 80%, rgba(255,100,50,0.2), transparent 60%),
+        #fdf6ee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* ── CABEÇALHO ── */
+    .hero { text-align: center; max-width: 600px; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 999px;
+      background: rgba(220, 100, 30, 0.1); border: 1px solid rgba(220,100,30,0.3);
+      color: #c2410c; font-size: 0.8rem; font-family: 'Courier New', monospace;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 400; font-style: italic; margin-bottom: 0.75rem; color: #1c0a00; }
+    .negrito { font-style: normal; font-weight: 900; color: #ea580c; }
+    .lead { color: #78350f; font-family: 'Courier New', monospace; font-size: 0.9rem; }
+
+    /* ── CARD DA RECEITA ── */
+    .card {
+      width: min(380px, 90vw);
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid rgba(220,150,80,0.3);
+      box-shadow: 0 20px 60px rgba(120,53,15,0.15), 0 4px 0 #ea580c;
+      overflow: hidden;
+    }
+
+    /* ── IMAGEM/EMOJI DA RECEITA ── */
+    .capa {
+      background: linear-gradient(135deg, #fde68a, #fca5a5, #fb923c);
+      padding: 2rem;
+      text-align: center;
+      font-size: 5rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .capa:hover { transform: scale(1.03); }
+    /* Badge de dificuldade */
+    .dificuldade {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.9); border-radius: 999px;
+      padding: 0.25rem 0.75rem; font-size: 0.75rem;
+      font-family: 'Courier New', monospace; color: #c2410c;
+      font-style: normal;
+    }
+
+    /* Corpo da receita */
+    .corpo { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    /* Título da receita */
+    .titulo-receita { font-size: 1.4rem; font-weight: 700; color: #1c0a00; }
+    .subtitulo { color: #78350f; font-family: 'Courier New', monospace; font-size: 0.85rem; font-style: normal; }
+
+    /* ── INFORMAÇÕES RÁPIDAS (tempo, porções, calorias) ── */
+    .infos {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .info-item {
+      text-align: center; padding: 0.6rem 0.25rem;
+      background: #fef3c7;
+      border-radius: 10px; border: 1px solid rgba(220,150,50,0.2);
+    }
+    .info-item .val { font-size: 1.1rem; font-weight: 900; color: #ea580c; font-style: normal; }
+    .info-item .lab { font-size: 0.7rem; color: #92400e; font-family: 'Courier New', monospace; font-style: normal; }
+
+    /* ── INGREDIENTES (checkboxes) ── */
+    .ingredientes h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: #92400e; margin-bottom: 0.75rem; font-style: normal; font-family: 'Courier New', monospace; }
+    .item-ing {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.4rem 0; border-bottom: 1px dashed rgba(220,150,80,0.2);
+      cursor: pointer;
+    }
+    .item-ing:last-child { border-bottom: none; }
+    .item-ing input[type="checkbox"] { accent-color: #ea580c; width: 16px; height: 16px; cursor: pointer; }
+    .item-ing label { font-size: 0.9rem; color: #44170a; cursor: pointer; font-style: normal; }
+    .item-ing input:checked + label { text-decoration: line-through; color: #a87060; }
+
+    /* ── TIMER INTERATIVO ── */
+    .timer-box {
+      background: linear-gradient(135deg, #1c0a00, #3d1a08);
+      border-radius: 14px; padding: 1rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .timer-display { font-size: 2rem; font-weight: 900; color: #fde68a; font-style: normal; font-family: 'Courier New', monospace; letter-spacing: 0.05em; }
+    .timer-label { color: #d97706; font-size: 0.8rem; font-family: 'Courier New', monospace; font-style: normal; }
+    .btn-timer {
+      padding: 0.6rem 1rem; border: none; border-radius: 8px;
+      background: #ea580c; color: #fff; font-weight: 700;
+      cursor: pointer; font-size: 0.9rem;
+      transition: transform 0.15s, background 0.2s;
+      font-family: 'Courier New', monospace;
+    }
+    .btn-timer:hover { background: #c2410c; transform: scale(1.05); }
+    .btn-timer:active { transform: scale(0.97); }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center; max-width: 500px;
+      background: #fff;
+      border: 1px solid rgba(220,150,80,0.3);
+      border-radius: 20px; padding: 2rem;
+      box-shadow: 0 8px 30px rgba(120,53,15,0.1), 0 3px 0 #ea580c;
+    }
+    .cta h3 { font-size: 1.3rem; color: #ea580c; margin-bottom: 0.5rem; }
+    .cta p { color: #78350f; margin-bottom: 1.25rem; font-family: 'Courier New', monospace; font-size: 0.85rem; font-style: normal; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.75rem; border-radius: 999px;
+      background: linear-gradient(120deg, #ea580c, #f59e0b);
+      color: #fff; font-weight: 700; text-decoration: none;
+      font-family: 'Courier New', monospace;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 25px rgba(234,88,12,0.4);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(234,88,12,0.6); }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="hero">
+    <span class="badge">Aula Prática · 15 min</span>
+    <h1>Crie seu <span class="negrito">Card de Receita</span></h1>
+    <p class="lead">// Marque os ingredientes e use o timer — tudo com JavaScript! 🍕</p>
+  </header>
+
+  <!-- CARD DA RECEITA -->
+  <div class="card">
+
+    <!-- Imagem (emoji) da receita -->
+    <div class="capa" title="Clique!">
+      🍕                           <!-- ← TROQUE O EMOJI DA RECEITA -->
+      <span class="dificuldade">⭐ Fácil</span>   <!-- ← TROQUE A DIFICULDADE -->
+    </div>
+
+    <div class="corpo">
+
+      <!-- Nome da receita -->
+      <div>
+        <div class="titulo-receita">Pizza Margherita</div>   <!-- ← TROQUE O NOME DA RECEITA -->
+        <div class="subtitulo">Receita italiana clássica</div>  <!-- ← SUBTÍTULO -->
+      </div>
+
+      <!-- Informações rápidas -->
+      <div class="infos">
+        <div class="info-item">
+          <div class="val">30 min</div>      <!-- ← TEMPO DE PREPARO -->
+          <div class="lab">⏱ Preparo</div>
+        </div>
+        <div class="info-item">
+          <div class="val">4</div>           <!-- ← NÚMERO DE PORÇÕES -->
+          <div class="lab">🍽 Porções</div>
+        </div>
+        <div class="info-item">
+          <div class="val">285 kcal</div>    <!-- ← CALORIAS POR PORÇÃO -->
+          <div class="lab">🔥 Por fatia</div>
+        </div>
+      </div>
+
+      <!-- Ingredientes com checkbox -->
+      <div class="ingredientes">
+        <h3>Ingredientes</h3>
+
+        <!-- Cada linha é um ingrediente — adicione ou remova linhas! -->
+        <div class="item-ing">
+          <input type="checkbox" id="i1">
+          <label for="i1">2 xícaras de farinha de trigo</label>
+        </div>
+        <div class="item-ing">
+          <input type="checkbox" id="i2">
+          <label for="i2">1 xícara de molho de tomate</label>
+        </div>
+        <div class="item-ing">
+          <input type="checkbox" id="i3">
+          <label for="i3">200g de mozzarella</label>
+        </div>
+        <div class="item-ing">
+          <input type="checkbox" id="i4">
+          <label for="i4">Folhas de manjericão fresco</label>
+        </div>
+        <div class="item-ing">
+          <input type="checkbox" id="i5">
+          <label for="i5">2 colheres de azeite de oliva</label>
+        </div>
+
+      </div>
+
+      <!-- Timer interativo -->
+      <div class="timer-box">
+        <div>
+          <div class="timer-label">⏱ Tempo de preparo</div>
+          <div class="timer-display" id="timer">30:00</div>  <!-- ← MUDE O TEMPO EM MINUTOS NO JS -->
+        </div>
+        <button class="btn-timer" id="btn-timer">▶ Iniciar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SEÇÃO DE MATRÍCULA -->
+  <section class="cta">
+    <h3>Curtiu? Agora imagine criar isso do zero!</h3>
+    <p>Mais detalhes acesse nossa página <a href="https://www.vocacao.org.br" style="color:#ea580c">Vocação.</a></p>
+    <a class="btn" href="#" target="_blank">Link para matrículas →</a>
+  </section>
+
+  <script>
+    // ── JAVASCRIPT: Timer de contagem regressiva ──
+
+    const totalSegundos = 30 * 60; // ← ALTERE AQUI: 30 minutos × 60 segundos
+    let segundosRestantes = totalSegundos;
+    let intervalo = null;
+    let rodando = false;
+
+    const display = document.getElementById('timer');
+    const btn = document.getElementById('btn-timer');
+
+    // Formata o número de segundos como MM:SS
+    function formatarTempo(s) {
+      const minutos = Math.floor(s / 60);
+      const segs = s % 60;
+      return minutos.toString().padStart(2, '0') + ':' + segs.toString().padStart(2, '0');
+    }
+
+    btn.addEventListener('click', () => {
+      if (!rodando) {
+        // Inicia o timer
+        rodando = true;
+        btn.textContent = '⏸ Pausar';
+
+        intervalo = setInterval(() => {
+          segundosRestantes--;
+          display.textContent = formatarTempo(segundosRestantes);
+
+          if (segundosRestantes <= 0) {
+            clearInterval(intervalo);
+            rodando = false;
+            display.textContent = '✅ Pronto!';
+            btn.textContent = '↺ Reiniciar';
+          }
+        }, 1000); // executa a cada 1000ms = 1 segundo
+
+      } else {
+        // Pausa o timer
+        clearInterval(intervalo);
+        rodando = false;
+        btn.textContent = '▶ Continuar';
+
+        // Se o timer acabou, reinicia
+        if (segundosRestantes <= 0) {
+          segundosRestantes = totalSegundos;
+          display.textContent = formatarTempo(segundosRestantes);
+          btn.textContent = '▶ Iniciar';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

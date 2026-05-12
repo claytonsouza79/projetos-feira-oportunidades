@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>🌧️ Chuva de Emoji</title>
+<style>
+  body {
+    margin: 0; height: 100vh; overflow: hidden; cursor: crosshair;
+    background: linear-gradient(180deg, #ff9a9e, #fad0c4, #fbc2eb);
+    font-family: sans-serif;
+  }
+  h1 {
+    position: fixed; top: 20px; width: 100%; text-align: center;
+    color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.3);
+    font-size: 40px; margin: 0; pointer-events: none;
+  }
+  .emoji {
+    position: fixed; font-size: 40px; user-select: none;
+    animation: cair 3s linear forwards; pointer-events: none;
+  }
+  @keyframes cair {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>Mexa o mouse na tela! ✨</h1>
+<script>
+  const emojis = ['❤️','⭐','✨','🌟','💖','🎉','🦄','🌈','🍕','🚀'];
+  document.addEventListener('mousemove', e => {
+    const el = document.createElement('div');
+    el.className = 'emoji';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = e.clientX + 'px';
+    el.style.top = e.clientY + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  });
+</script>
+</body>
+</html>

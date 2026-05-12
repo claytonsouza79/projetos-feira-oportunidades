@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>É no Corre</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0a0a0a;font-family:system-ui;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+  .card{position:relative;width:100%;max-width:380px;aspect-ratio:9/14;border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#ff006e,#8338ec,#3a86ff);box-shadow:0 20px 60px #000;overflow:hidden;transition:.6s}
+  .card::before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle,#ffffff20,transparent 60%);animation:gira 8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:900;letter-spacing:2px;opacity:.9}
+  .frase{position:relative;z-index:1;font-size:2.2rem;font-weight:900;line-height:1.1;text-shadow:0 4px 20px #0006}
+  .frase span{display:block;font-size:1rem;font-weight:500;opacity:.85;margin-top:14px;letter-spacing:1px}
+  button{position:relative;z-index:1;padding:16px;border:0;border-radius:50px;background:#fff;color:#000;font-weight:900;font-size:1rem;cursor:pointer;letter-spacing:2px;text-transform:uppercase;box-shadow:0 6px 0 #00000055}
+  button:active{transform:translateY(3px);box-shadow:0 3px 0 #00000055}
+</style>
+</head>
+<body>
+  <div class="card" id="c">
+    <div class="top"><span>É NO CORRE 🔥</span><span id="n">01/10</span></div>
+    <div class="frase" id="f">Carrega o sonho.<span>Ninguém vai fazer por você.</span></div>
+    <button onclick="prox()">PRÓXIMA →</button>
+  </div>
+<script>
+  const frases=[
+    ["Carrega o sonho.","Ninguém vai fazer por você."],
+    ["Da quebrada pro mundo.","Talento nasce em qualquer CEP."],
+    ["Estuda, cria, posta.","O algoritmo reconhece quem aparece."],
+    ["Tua mente é tua marca.","Cuida dela como cuida do tênis."],
+    ["Web design = liberdade.","Trabalha de qualquer lugar."],
+    ["Erro é rascunho.","Acerto é versão final."],
+    ["Disciplina > motivação.","Aparece todo dia."],
+    ["Cobra o teu valor.","Pixel também é trampo."],
+    ["Conexão é poder.","Junta a galera, multiplica."],
+    ["Tu é a próxima história.","Bora codar! 💜"]
+  ];
+  const cores=['linear-gradient(135deg,#ff006e,#8338ec,#3a86ff)','linear-gradient(135deg,#fb5607,#ffbe0b)','linear-gradient(135deg,#06ffa5,#3a86ff)','linear-gradient(135deg,#ff006e,#ffbe0b)','linear-gradient(135deg,#8338ec,#06ffa5)'];
+  let i=0;
+  function prox(){
+    i=(i+1)%frases.length;
+    const c=document.getElementById('c');
+    c.style.transform='scale(.95) rotate(-2deg)';c.style.opacity='.5';
+    setTimeout(()=>{
+      document.getElementById('f').innerHTML=frases[i][0]+'<span>'+frases[i][1]+'</span>';
+      document.getElementById('n').textContent=String(i+1).padStart(2,'0')+'/10';
+      c.style.background=cores[i%cores.length];
+      c.style.transform='scale(1) rotate(0)';c.style.opacity='1';
+    },300);
+  }
+</script>
+</body>
+</html>

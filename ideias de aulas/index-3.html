@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Roleta de Sorteio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; gap: 24px;
+    background: radial-gradient(circle at top, #1a0033, #000);
+    color: white; padding: 20px;
+  }
+  h1 { font-size: 28px; }
+  .roleta {
+    width: 320px; height: 90px; border-radius: 16px;
+    background: linear-gradient(135deg, #ff006e, #ffbe0b);
+    display: grid; place-items: center;
+    font-size: 36px; font-weight: 900;
+    box-shadow: 0 0 40px #ff006e;
+    transition: transform .1s;
+  }
+  .girando { animation: shake .1s infinite; }
+  @keyframes shake { 0%,100%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
+  textarea {
+    width: 320px; height: 100px; padding: 12px; border-radius: 10px;
+    background: #222; color: white; border: 1px solid #444; font-size: 14px;
+  }
+  button {
+    padding: 14px 32px; font-size: 18px; font-weight: 700;
+    border: none; border-radius: 12px; cursor: pointer;
+    background: #06ffa5; color: black;
+  }
+  button:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+  <h1>🎰 Sorteio do Insta</h1>
+  <div class="roleta" id="roleta">@vencedor</div>
+  <textarea id="lista">@joao
+@maria
+@pedro
+@ana
+@lucas</textarea>
+  <button onclick="sortear()">🎲 SORTEAR</button>
+
+<script>
+  const roleta = document.getElementById("roleta");
+  const lista = document.getElementById("lista");
+
+  function sortear() {
+    const nomes = lista.value.split("\n").filter(n => n.trim() !== "");
+    if (nomes.length === 0) return;
+
+    roleta.classList.add("girando");
+    let contador = 0;
+    const intervalo = setInterval(() => {
+      roleta.textContent = nomes[Math.floor(Math.random() * nomes.length)];
+      contador++;
+      if (contador > 20) {
+        clearInterval(intervalo);
+        roleta.classList.remove("girando");
+        roleta.textContent = "🏆 " + nomes[Math.floor(Math.random() * nomes.length)];
+      }
+    }, 100);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Stories Vibe</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+  body{min-height:100vh;background:#000;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+  .phone{width:100%;max-width:380px;height:90vh;max-height:700px;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 25px 60px rgba(255,255,255,.1)}
+  .story{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:40px;text-align:center;transition:opacity .5s}
+  .bars{position:absolute;top:15px;left:15px;right:15px;display:flex;gap:4px;z-index:10}
+  .bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:3px;overflow:hidden}
+  .bar .fill{height:100%;width:0;background:#fff}
+  .bar.done .fill{width:100%}
+  .bar.active .fill{animation:fill 4s linear forwards}
+  @keyframes fill{to{width:100%}}
+  .emoji{font-size:90px;margin-bottom:20px;animation:pop .6s}
+  @keyframes pop{0%{transform:scale(0) rotate(-180deg)}100%{transform:scale(1) rotate(0)}}
+  h2{font-size:32px;margin-bottom:15px;font-weight:900;line-height:1.1}
+  p{font-size:18px;opacity:.9;font-weight:500}
+  .tap{position:absolute;inset:0;display:flex;z-index:5}
+  .tap div{flex:1;cursor:pointer}
+  .user{position:absolute;top:35px;left:20px;display:flex;align-items:center;gap:10px;z-index:10}
+  .ava{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#fff,#ddd);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .nome{color:#fff;font-weight:bold;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="bars" id="bars"></div>
+    <div class="user"><div class="ava">✨</div><div class="nome">vibe.diaria</div></div>
+    <div class="story" id="story"></div>
+    <div class="tap"><div onclick="prev()"></div><div onclick="next()"></div></div>
+  </div>
+<script>
+  const s=[
+    {bg:"linear-gradient(135deg,#ff006e,#8338ec)",e:"🔥",t:"SEXTOU!",p:"Bora aproveitar o rolê"},
+    {bg:"linear-gradient(135deg,#3a86ff,#00f5ff)",e:"🌊",t:"VIBE BOA",p:"Energia lá em cima hoje"},
+    {bg:"linear-gradient(135deg,#fb5607,#ffbe0b)",e:"☀️",t:"FOCO TOTAL",p:"Hoje o dia é meu"},
+    {bg:"linear-gradient(135deg,#06ffa5,#1a936f)",e:"💚",t:"GRATIDÃO",p:"Por tudo que tenho"},
+    {bg:"linear-gradient(135deg,#9d4edd,#ff006e)",e:"🚀",t:"NO CORRE",p:"Sonhos não esperam"}
+  ];
+  let i=0,t;
+  document.getElementById('bars').innerHTML=s.map(()=>'<div class="bar"><div class="fill"></div></div>').join('');
+  function show(){
+    const x=s[i],st=document.getElementById('story');
+    st.style.background=x.bg;
+    st.innerHTML=`<div class="emoji">${x.e}</div><h2>${x.t}</h2><p>${x.p}</p>`;
+    document.querySelectorAll('.bar').forEach((b,j)=>{b.className='bar'+(j<i?' done':j===i?' active':'')});
+    clearTimeout(t);t=setTimeout(next,4000);
+  }
+  function next(){i=(i+1)%s.length;show()}
+  function prev(){i=(i-1+s.length)%s.length;show()}
+  show();
+</script>
+</body>
+</html>

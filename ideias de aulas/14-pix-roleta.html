@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Roleta da Sorte</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+  body{min-height:100vh;background:linear-gradient(135deg,#000,#1a3a1a);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+  .box{text-align:center;max-width:400px;width:100%}
+  h1{font-size:38px;color:#00ff88;margin-bottom:5px;text-shadow:0 0 20px #00ff88}
+  .sub{color:#888;margin-bottom:30px;letter-spacing:3px;font-size:11px;text-transform:uppercase}
+  .roleta{position:relative;width:280px;height:280px;margin:0 auto 20px}
+  .seta{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
+  .disco{width:100%;height:100%;border-radius:50%;border:8px solid #00ff88;background:conic-gradient(#ff006e 0 60deg,#ffbe0b 60deg 120deg,#00ff88 120deg 180deg,#3a86ff 180deg 240deg,#8338ec 240deg 300deg,#fb5607 300deg 360deg);transition:transform 4s cubic-bezier(.17,.67,.21,.99);box-shadow:0 0 50px rgba(0,255,136,.4)}
+  .premio{background:rgba(0,255,136,.1);border:2px solid #00ff88;border-radius:15px;padding:20px;margin-bottom:15px;font-size:24px;font-weight:bold;min-height:70px;display:flex;align-items:center;justify-content:center}
+  button{background:#00ff88;color:#000;border:0;padding:18px 40px;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:2px;box-shadow:0 8px 25px rgba(0,255,136,.5)}
+  button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎰 ROLETA</h1>
+    <div class="sub">gira e ganha</div>
+    <div class="roleta">
+      <div class="seta">▼</div>
+      <div class="disco" id="disco"></div>
+    </div>
+    <div class="premio" id="premio">Gira a roleta!</div>
+    <button id="btn" onclick="girar()">GIRAR</button>
+  </div>
+<script>
+  const premios=["💰 R$ 50 PIX","🎁 Vale Lanche","📱 Recarga R$20","☕ Café Grátis","🎮 1h de Game","🍕 Pizza Grátis"];
+  let rot=0;
+  function girar(){
+    const btn=document.getElementById('btn');btn.disabled=true;
+    const i=Math.floor(Math.random()*6);
+    rot+=1440+(i*60)+30;
+    document.getElementById('disco').style.transform=`rotate(-${rot}deg)`;
+    setTimeout(()=>{
+      document.getElementById('premio').innerHTML="Você ganhou:<br>"+premios[i];
+      btn.disabled=false;
+    },4000);
+  }
+</script>
+</body>
+</html>

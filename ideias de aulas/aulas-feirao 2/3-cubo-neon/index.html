@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>✨ Cubo Neon 3D</title>
+<style>
+  body {
+    margin: 0; height: 100vh; display: grid; place-items: center;
+    background: #0f0f1e; perspective: 800px; font-family: sans-serif;
+  }
+  .cubo {
+    width: 180px; height: 180px; position: relative;
+    transform-style: preserve-3d; animation: girar 8s infinite linear;
+  }
+  .face {
+    position: absolute; width: 180px; height: 180px;
+    border: 2px solid #0ff; background: rgba(0,255,255,.1);
+    display: grid; place-items: center; font-size: 60px;
+    box-shadow: 0 0 30px #0ff, inset 0 0 30px #0ff;
+  }
+  .f1 { transform: translateZ(90px); }
+  .f2 { transform: rotateY(180deg) translateZ(90px); }
+  .f3 { transform: rotateY(90deg) translateZ(90px); }
+  .f4 { transform: rotateY(-90deg) translateZ(90px); }
+  .f5 { transform: rotateX(90deg) translateZ(90px); }
+  .f6 { transform: rotateX(-90deg) translateZ(90px); }
+  @keyframes girar {
+    to { transform: rotateX(360deg) rotateY(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="cubo" id="cubo">
+    <div class="face f1">🚀</div>
+    <div class="face f2">⭐</div>
+    <div class="face f3">💎</div>
+    <div class="face f4">🔥</div>
+    <div class="face f5">⚡</div>
+    <div class="face f6">🌈</div>
+  </div>
+<script>
+  const cores = ['#0ff','#f0f','#ff0','#0f0','#f80','#08f'];
+  let i = 0;
+  setInterval(() => {
+    const cor = cores[i++ % cores.length];
+    document.querySelectorAll('.face').forEach(f => {
+      f.style.borderColor = cor;
+      f.style.boxShadow = `0 0 30px ${cor}, inset 0 0 30px ${cor}`;
+    });
+  }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Holográfico - Código Comentado</title>
+  <style>
+    /* ========== RESET E CONFIGURAÇÃO GERAL ========== */
+    body { 
+      height: 100vh;                              /* Ocupa toda a altura da tela */
+      display: flex;                              /* Usa flexbox para centralizar */
+      align-items: center;                        /* Centraliza verticalmente */
+      justify-content: center;                    /* Centraliza horizontalmente */
+      background: linear-gradient(              /* Gradiente de fundo */
+        180deg,                                   /* De cima para baixo */
+        #2b0000,                                  /* Vermelho escuro no topo */
+        #0a0000                                   /* Preto no fundo */
+      ); 
+      font-family: sans-serif;                    /* Fonte padrão */
+      margin: 0;                                  /* Remove margens padrão */
+    }
+
+    /* ========== CARD PRINCIPAL ========== */
+    .card { 
+      /* Variáveis CSS customizadas (rastreiam posição do mouse) */
+      --mx: 50%;                                  /* Posição X do mouse (padrão: centro) */
+      --my: 50%;                                 /* Posição Y do mouse (padrão: centro) */
+      
+      /* Dimensões e posicionamento */
+      width: 300px;                               /* Largura do card */
+      aspect-ratio: 5/7;                          /* Proporção: 5 de largura, 7 de altura */
+      border-radius: 20px;                        /* Cantos arredondados */
+      padding: 1rem;                              /* Espaço interno */
+      
+      /* Cores e efeitos */
+      background: linear-gradient(              /* Gradiente de cor */
+        135deg,                                   /* Ângulo: diagonal */
+        #e50914,                                  /* Vermelho Netflix no canto */
+        #b20710                                   /* Vermelho mais escuro */
+      ); 
+      box-shadow: 0 0 0 6px #ffd700 inset;       /* Borda dourada interna */
+      
+      /* Efeito 3D - CRUCIAL! */
+      transform-style: preserve-3d;              /* Ativa transformações 3D */
+      cursor: pointer;                            /* Muda cursor para indicar clique */
+      
+      /* Posicionamento relativo para as camadas */
+      position: relative;                         /* Permite posicionamento absoluto dos filhos */
+      overflow: hidden;                           /* Esconde conteúdo que sai dos limites */
+      
+      /* Layout */
+      display: flex;                              /* Usa flexbox */
+      flex-direction: column;                     /* Organiza em coluna */
+      gap: 0.5rem;                                /* Espaço entre elementos */
+      
+      /* Transição suave */
+      transition: transform 0.15s;                /* Suaviza a rotação */
+    }
+
+    /* ========== CAMADA DE BRILHO ========== */
+    .shine { 
+      position: absolute;                         /* Fica sobre o card */
+      inset: 0;                                   /* Ocupa todo o espaço do card */
+      
+      /* Gradiente radial que segue o mouse */
+      background: radial-gradient(              /* Gradiente circular */
+        circle at var(--mx) var(--my),           /* Centro na posição do mouse */
+        rgba(255,255,255,0.6),                   /* Branco brilhante no centro */
+        transparent 40%                          /* Desaparece gradualmente */
+      ); 
+      
+      mix-blend-mode: overlay;                    /* Modo de mistura: overlay */
+      pointer-events: none;                       /* Não interfere com cliques */
+      border-radius: inherit;                     /* Herda os cantos arredondados */
+    }
+
+    /* ========== CAMADA HOLOGRÁFICA ========== */
+    .holo { 
+      position: absolute;                         /* Fica sobre o card */
+      inset: 0;                                   /* Ocupa todo o espaço */
+      
+      /* Padrão holográfico com linhas */
+      background: repeating-linear-gradient(    /* Gradiente linear repetido */
+        115deg,                                   /* Ângulo: diagonal */
+        rgba(255,0,0,0.3),                        /* Vermelho semi-transparente */
+        rgba(255,215,0,0.3) 10%,                  /* Amarelo semi-transparente */
+        rgba(255,140,0,0.3) 20%                   /* Laranja semi-transparente */
+      ); 
+      
+      mix-blend-mode: color-dodge;                /* Modo de mistura: color-dodge */
+      opacity: 0.6;                               /* 60% de opacidade */
+      pointer-events: none;                       /* Não interfere com cliques */
+      border-radius: inherit;                     /* Herda os cantos arredondados */
+    }
+
+    /* ========== CONTEÚDO DO CARD ========== */
+    .content { 
+      position: relative;                         /* Fica acima das camadas */
+      z-index: 2;                                 /* Garante que fica no topo */
+      color: white;                               /* Texto branco */
+    }
+
+    .title { 
+      font-size: 1.3rem;                          /* Tamanho grande */
+      font-weight: bold;                          /* Texto em negrito */
+    }
+
+    .image { 
+      width: 100%;                                /* Ocupa toda a largura */
+      height: 150px;                              /* Altura fixa */
+      background: #000;                           /* Fundo preto */
+      border-radius: 10px;                        /* Cantos arredondados */
+      border: 2px solid white;                    /* Borda branca */
+      margin: 0.5rem 0;                           /* Espaço acima e abaixo */
+    }
+
+    .text { 
+      font-size: 0.9rem;                          /* Texto pequeno */
+      color: #ffd700;                             /* Cor dourada */
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== ESTRUTURA HTML ========== -->
+  <div class="card" id="card">
+    <!-- Camada 1: Brilho que segue o mouse -->
+    <div class="shine"></div>
+    
+    <!-- Camada 2: Efeito holográfico -->
+    <div class="holo"></div>
+    
+    <!-- Camada 3: Conteúdo do card -->
+    <div class="content">
+      <div class="title">Ingresso VIP</div>
+      <div class="image"></div>
+      <div class="text">★ Clique para descobrir!</div>
+    </div>
+  </div>
+
+  <script>
+    /* ========== JAVASCRIPT - INTERATIVIDADE ========== */
+    
+    /* 1. Seleciona o elemento do card */
+    const card = document.getElementById('card');
+    
+    /* 2. EVENTO: Quando o mouse se move sobre o card */
+    card.addEventListener('mousemove', (e) => {
+      /* Obtém a posição e tamanho do card na tela */
+      const rect = card.getBoundingClientRect();
+      
+      /* Calcula a posição do mouse relativa ao card */
+      const x = e.clientX - rect.left;            /* Distância horizontal do mouse */
+      const y = e.clientY - rect.top;             /* Distância vertical do mouse */
+      
+      /* Calcula os ângulos de rotação (máximo 30 graus) */
+      const rotateY = ((x / rect.width) - 0.5) * 30;   /* Rotação horizontal */
+      const rotateX = ((y / rect.height) - 0.5) * -30; /* Rotação vertical (invertida) */
+      
+      /* Aplica a transformação 3D ao card */
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+      
+      /* Atualiza as variáveis CSS para o brilho seguir o mouse */
+      card.style.setProperty('--mx', (x / rect.width) * 100 + '%');
+      card.style.setProperty('--my', (y / rect.height) * 100 + '%');
+    });
+    
+    /* 3. EVENTO: Quando o mouse sai do card */
+    card.addEventListener('mouseleave', () => {
+      /* Volta o card ao estado normal (sem rotação) */
+      card.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+    });
+    
+    /* 4. EVENTO: Quando clica no card */
+    card.addEventListener('click', () => {
+      /* Mostra uma mensagem ao clicar */
+      alert('Bem-vindo ao Web Design! 🎉');
+    });
+  </script>
+</body>
+</html>

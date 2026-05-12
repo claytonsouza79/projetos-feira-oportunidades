@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎮 Card de Game — Aula Web Design</title>
+  <style>
+    /* ── RESET E FUNDO ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      background:
+        linear-gradient(160deg, #001a00 0%, #0a1a00 50%, #001200 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Grade de pixels no fundo (efeito retrô) */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,0,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    /* ── CABEÇALHO ── */
+    .hero { text-align: center; max-width: 600px; position: relative; z-index: 1; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 4px;
+      background: rgba(0,255,0,0.1); border: 1px solid rgba(0,255,0,0.4);
+      color: #00ff00; font-size: 0.8rem; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1rem;
+      /* Pisca como um LED */
+      animation: piscar 2s ease-in-out infinite;
+    }
+    @keyframes piscar { 50% { opacity: 0.5; } }
+
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; margin-bottom: 0.75rem; }
+    .grad {
+      color: #00ff41;
+      text-shadow: 0 0 20px #00ff41, 0 0 40px #00cc33;
+    }
+    .lead { color: #4ade80; font-size: 0.95rem; }
+
+    /* ── CARD DO PERSONAGEM ── */
+    .card {
+      width: min(340px, 90vw);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: rgba(0, 20, 0, 0.9);
+      border: 2px solid #00ff41;
+      box-shadow: 0 0 30px rgba(0,255,65,0.4), inset 0 0 30px rgba(0,255,65,0.05);
+      display: flex; flex-direction: column; gap: 1.25rem;
+      position: relative; z-index: 1;
+      transition: transform 0.2s;
+    }
+
+    /* ── AVATAR DO PERSONAGEM (emoji gigante) ── */
+    .avatar {
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(135deg, #001a00, #002a00);
+      border-radius: 8px;
+      border: 1px solid rgba(0,255,65,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Brilho que varre o avatar */
+    .avatar::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0,255,65,0.1), transparent);
+      transform: translateX(-100%);
+      animation: brilho 3s ease-in-out infinite;
+    }
+    @keyframes brilho { to { transform: translateX(200%); } }
+
+    /* ── NOME E NÍVEL ── */
+    .nome-nivel { display: flex; justify-content: space-between; align-items: center; }
+    .nome-nivel h2 { font-size: 1.2rem; color: #00ff41; text-shadow: 0 0 10px #00ff41; }
+    .nivel {
+      background: #00ff41; color: #000;
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      font-weight: 900; font-size: 0.85rem;
+    }
+    .classe { color: #4ade80; font-size: 0.85rem; }
+
+    /* ── BARRAS DE STATUS (Vida, Mana, Stamina) ── */
+    .status { display: flex; flex-direction: column; gap: 0.6rem; }
+    .stat-linha { display: flex; align-items: center; gap: 0.75rem; }
+    .stat-label { font-size: 0.75rem; color: #4ade80; min-width: 55px; }
+    .stat-barra {
+      flex: 1; height: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .stat-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+    .vida { background: linear-gradient(90deg, #ff0040, #ff4080); }
+    .mana { background: linear-gradient(90deg, #0040ff, #40a0ff); }
+    .stamina { background: linear-gradient(90deg, #ffaa00, #ffdd00); }
+    .stat-valor { font-size: 0.75rem; color: #64748b; min-width: 30px; text-align: right; }
+
+    /* ── HABILIDADES ── */
+    .habilidades {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+    }
+    .skill {
+      aspect-ratio: 1;
+      background: rgba(0,255,65,0.05);
+      border: 1px solid rgba(0,255,65,0.3);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .skill:hover {
+      background: rgba(0,255,65,0.15);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(0,255,65,0.4);
+    }
+    .skill:active { transform: scale(0.95); }
+
+    /* ── BOTÃO DE ATACAR ── */
+    .btn-atacar {
+      width: 100%; padding: 0.85rem;
+      background: linear-gradient(90deg, #00cc33, #00ff41);
+      border: none; border-radius: 6px;
+      color: #000; font-weight: 900; font-size: 1rem;
+      font-family: 'Courier New', monospace;
+      cursor: pointer; letter-spacing: 0.1em;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,255,65,0.4);
+    }
+    .btn-atacar:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,255,65,0.6); }
+    .btn-atacar:active { transform: scale(0.97); }
+
+    /* ── MENSAGEM DE DANO ── */
+    .dano {
+      position: fixed; top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem; font-weight: 900;
+      color: #ff0040; text-shadow: 0 0 20px #ff0040;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center; max-width: 500px; position: relative; z-index: 1;
+      background: rgba(0,255,65,0.04);
+      border: 1px solid rgba(0,255,65,0.2);
+      border-radius: 16px; padding: 2rem;
+    }
+    .cta h3 { font-size: 1.3rem; color: #00ff41; margin-bottom: 0.5rem; }
+    .cta p { color: #4ade80; margin-bottom: 1.25rem; font-size: 0.9rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      background: #00ff41; color: #000;
+      font-weight: 900; text-decoration: none; font-family: 'Courier New', monospace;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(0,255,65,0.4);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,255,65,0.6); }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="hero">
+    <span class="badge">⚡ Aula Prática · 15 min</span>
+    <h1>Crie seu <span class="grad">Card de Game</span></h1>
+    <p class="lead">Clique nas habilidades e no botão de ataque para ver a mágica acontecer! 🎮</p>
+  </header>
+
+  <!-- CARD DO PERSONAGEM -->
+  <div class="card">
+
+    <!-- Avatar (emoji do personagem) -->
+    <div class="avatar">🧙‍♂️</div>      <!-- ← TROQUE O EMOJI DO PERSONAGEM -->
+
+    <!-- Nome e nível -->
+    <div>
+      <div class="nome-nivel">
+        <h2>Arthur, o Sábio</h2>        <!-- ← TROQUE O NOME -->
+        <span class="nivel">Lv. 42</span>  <!-- ← TROQUE O NÍVEL -->
+      </div>
+      <p class="classe">✦ Arquimago das Estrelas</p>   <!-- ← TROQUE A CLASSE -->
+    </div>
+
+    <!-- Barras de status -->
+    <div class="status">
+
+      <div class="stat-linha">
+        <span class="stat-label">❤️ VIDA</span>
+        <div class="stat-barra">
+          <div class="stat-fill vida" id="barra-vida" style="width: 80%"></div>
+        </div>
+        <span class="stat-valor" id="val-vida">800</span>
+      </div>
+
+      <div class="stat-linha">
+        <span class="stat-label">💧 MANA</span>
+        <div class="stat-barra">
+          <div class="stat-fill mana" id="barra-mana" style="width: 60%"></div>
+        </div>
+        <span class="stat-valor" id="val-mana">600</span>
+      </div>
+
+      <div class="stat-linha">
+        <span class="stat-label">⚡ STAMINA</span>
+        <div class="stat-barra">
+          <div class="stat-fill stamina" id="barra-stamina" style="width: 95%"></div>
+        </div>
+        <span class="stat-valor" id="val-stamina">950</span>
+      </div>
+
+    </div>
+
+    <!-- Habilidades (4 botões com emoji) -->
+    <div class="habilidades">
+      <div class="skill" title="Bola de Fogo">🔥</div>    <!-- ← TROQUE OS EMOJIS -->
+      <div class="skill" title="Raio">⚡</div>
+      <div class="skill" title="Gelo">❄️</div>
+      <div class="skill" title="Escudo">🛡️</div>
+    </div>
+
+    <!-- Botão de atacar -->
+    <button class="btn-atacar" id="btn-atacar">⚔️ ATACAR</button>
+
+  </div>
+
+  <!-- Número de dano que aparece na tela -->
+  <div class="dano" id="dano"></div>
+
+  <!-- SEÇÃO DE MATRÍCULA -->
+  <section class="cta">
+    <h3>Curtiu? Imagina o que você pode criar!</h3>
+    <p>Mais detalhes acesse nossa página <a href="https://www.vocacao.org.br" style="color:#00ff41">Vocação.</a></p>
+    <a class="btn" href="#" target="_blank">Link para matrículas →</a>
+  </section>
+
+  <script>
+    // ── JAVASCRIPT: Botão de atacar reduz a vida do inimigo ──
+
+    let vida = 800; // vida atual do personagem
+    const barraVida = document.getElementById('barra-vida');
+    const valVida = document.getElementById('val-vida');
+    const elDano = document.getElementById('dano');
+
+    document.getElementById('btn-atacar').addEventListener('click', () => {
+      // Gera dano aleatório entre 50 e 200
+      const dano = Math.floor(Math.random() * 150) + 50;
+      vida = Math.max(0, vida - dano);
+
+      // Atualiza a barra de vida
+      const porcentagem = (vida / 1000) * 100;
+      barraVida.style.width = porcentagem + '%';
+      valVida.textContent = vida;
+
+      // Mostra o número de dano na tela
+      elDano.textContent = '-' + dano;
+      elDano.style.opacity = '1';
+
+      // Faz o número sumir depois de 0.8 segundos
+      setTimeout(() => { elDano.style.opacity = '0'; }, 800);
+
+      // Se a vida chegar a zero, reinicia
+      if (vida === 0) {
+        setTimeout(() => {
+          vida = 800;
+          barraVida.style.width = '80%';
+          valVida.textContent = vida;
+        }, 1500);
+      }
+    });
+  </script>
+
+</body>
+</html>

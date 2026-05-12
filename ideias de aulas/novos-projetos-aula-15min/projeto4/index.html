@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanterna Web</title>
+    <style>
+        body { margin: 0; height: 100vh; background: #000; color: white; display: flex; align-items: center; justify-content: center; font-family: sans-serif; overflow: hidden; }
+        .lanterna { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at var(--x) var(--y), transparent 10%, rgba(0,0,0,0.95) 20%); pointer-events: none; }
+        h1 { font-size: 4rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>O código esconde <br> segredos... 🔍</h1>
+    <div class="lanterna" id="lanterna"></div>
+    <script>
+        const l = document.getElementById('lanterna');
+        document.addEventListener('mousemove', (e) => {
+            l.style.setProperty('--x', e.clientX + 'px');
+            l.style.setProperty('--y', e.clientY + 'px');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Vibes</title>
+    <style>
+        body { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(45deg, #6a11cb, #2575fc); color: white; font-family: 'Segoe UI', sans-serif; text-align: center; }
+        #frase { font-size: 2rem; margin: 20px; min-height: 80px; font-weight: bold; }
+        button { padding: 15px 30px; border: none; border-radius: 30px; background: white; color: #2575fc; font-weight: bold; cursor: pointer; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <h1>O que o Web Design diz sobre você?</h1>
+    <div id="frase">Clique para descobrir...</div>
+    <button onclick="mudar()">Sortear Destino 🔮</button>
+    <script>
+        const frases = ["Você será um dev incrível!", "Seu futuro é brilhante!", "O código é sua arte!", "Você tem olhar de designer!", "Inovação está no seu DNA!"];
+        function mudar() {
+            const index = Math.floor(Math.random() * frases.length);
+            document.getElementById('frase').innerText = frases[index];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Batidão 150 BPM</title>
+<style>
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 30% 20%,#ff006e,#8338ec 50%,#0a0014);font-family:system-ui;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  h1{font-size:3rem;margin:0;text-shadow:0 0 30px #ff006e;letter-spacing:2px}
+  .sub{opacity:.8;margin:.5rem 0 2rem}
+  .grid{display:grid;grid-template-columns:repeat(4,80px);gap:12px}
+  .pad{height:80px;border-radius:14px;background:linear-gradient(145deg,#1a0033,#330066);border:2px solid #ff006e55;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.8rem;transition:.1s}
+  .pad:hover{transform:scale(1.05)}
+  .pad.on{background:linear-gradient(145deg,#ff006e,#ffbe0b);box-shadow:0 0 40px #ff006e;transform:scale(.9)}
+  button{margin-top:2rem;padding:14px 40px;border:0;border-radius:30px;background:#ffbe0b;color:#000;font-weight:900;font-size:1.1rem;cursor:pointer;text-transform:uppercase}
+  .bpm{position:fixed;top:20px;right:20px;font-size:2rem;font-weight:900;color:#ffbe0b}
+</style>
+</head>
+<body>
+  <div class="bpm">150 BPM</div>
+  <h1>BATIDÃO 🔊</h1>
+  <p class="sub">Aperte os pads ou deixe o beat correr</p>
+  <div class="grid" id="grid"></div>
+  <button onclick="toggle()">▶ TOCAR / PARAR</button>
+<script>
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const grid=document.getElementById('grid');
+  const sons=['KICK','SNARE','HAT','CLAP','SUB','PERC','VOX','BUM'];
+  const freqs=[60,200,8000,1200,40,400,500,80];
+  sons.forEach((s,i)=>{const p=document.createElement('div');p.className='pad';p.textContent=s;p.onclick=()=>play(i);grid.appendChild(p)});
+  function play(i){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=freqs[i];o.type=i===2?'square':'sine';
+    g.gain.setValueAtTime(.4,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+.2);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2);
+    const pad=grid.children[i];pad.classList.add('on');setTimeout(()=>pad.classList.remove('on'),120);
+  }
+  let timer=null,step=0;
+  const seq=[0,2,3,2,0,2,3,2];
+  function toggle(){
+    if(timer){clearInterval(timer);timer=null;return}
+    timer=setInterval(()=>{play(seq[step%8]);if(step%2===0)play(4);step++},200);
+  }
+</script>
+</body>
+</html>

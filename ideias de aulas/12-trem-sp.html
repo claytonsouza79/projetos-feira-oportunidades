@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Próximo Trem - SP</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+  body{min-height:100vh;background:#0a0e27;color:#fff;padding:20px;display:flex;align-items:center;justify-content:center}
+  .painel{max-width:420px;width:100%;background:#000;border:3px solid #ffcc00;border-radius:20px;padding:25px;box-shadow:0 0 40px rgba(255,204,0,.3)}
+  h1{font-size:24px;color:#ffcc00;text-align:center;margin-bottom:5px;letter-spacing:3px}
+  .sub{text-align:center;color:#888;font-size:11px;margin-bottom:20px;letter-spacing:2px}
+  select{width:100%;padding:15px;background:#111;color:#ffcc00;border:2px solid #333;border-radius:10px;font-size:16px;margin-bottom:20px}
+  .info{background:#111;border-left:5px solid #ffcc00;padding:18px;border-radius:8px;margin-bottom:12px}
+  .destino{font-size:13px;color:#888;text-transform:uppercase}
+  .tempo{font-size:48px;color:#ffcc00;font-weight:bold;font-family:'Courier New',monospace}
+  .lotacao{display:flex;gap:5px;margin-top:10px}
+  .barra{flex:1;height:8px;border-radius:4px;background:#333}
+  .barra.on{background:#00ff88}
+  .barra.med{background:#ffcc00}
+  .barra.full{background:#ff3366}
+</style>
+</head>
+<body>
+  <div class="painel">
+    <h1>🚆 CPTM LIVE</h1>
+    <div class="sub">próximo trem em tempo real</div>
+    <select id="linha" onchange="att()">
+      <option value="7">Linha 7 - Rubi</option>
+      <option value="8">Linha 8 - Diamante</option>
+      <option value="9">Linha 9 - Esmeralda</option>
+      <option value="11">Linha 11 - Coral</option>
+      <option value="12">Linha 12 - Safira</option>
+    </select>
+    <div class="info">
+      <div class="destino" id="dest">Destino</div>
+      <div class="tempo" id="tempo">--:--</div>
+      <div class="lotacao" id="lot"></div>
+    </div>
+    <div class="info">
+      <div class="destino">Status da via</div>
+      <div id="status" style="font-size:18px;color:#00ff88;margin-top:5px">✓ Operação Normal</div>
+    </div>
+  </div>
+<script>
+  const dests={7:"Jundiaí",8:"Itapevi",9:"Osasco",11:"Estudantes",12:"Calmon Viana"};
+  const stats=[["✓ Operação Normal","#00ff88"],["⚠ Velocidade Reduzida","#ffcc00"],["● Atenção: lotação","#ff3366"]];
+  function att(){
+    const l=document.getElementById('linha').value;
+    document.getElementById('dest').textContent="→ "+dests[l];
+    const m=Math.floor(Math.random()*9)+1;
+    document.getElementById('tempo').textContent="0"+m+" min";
+    const lot=Math.floor(Math.random()*5)+1;
+    let h="";for(let i=1;i<=5;i++)h+=`<div class="barra ${i<=lot?(lot<=2?'on':lot<=4?'med':'full'):''}"></div>`;
+    document.getElementById('lot').innerHTML=h;
+    const s=stats[Math.floor(Math.random()*3)];
+    document.getElementById('status').textContent=s[0];
+    document.getElementById('status').style.color=s[1];
+  }
+  att();setInterval(att,3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Botão de Confete</title>
+<style>
+  body {
+    margin: 0; height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: sans-serif; overflow: hidden;
+  }
+  button {
+    padding: 24px 48px; font-size: 24px; border: none; border-radius: 50px;
+    background: #fff; color: #764ba2; font-weight: bold; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform .2s;
+  }
+  button:hover { transform: scale(1.1); }
+  .confete {
+    position: fixed; width: 12px; height: 12px; top: -20px;
+    animation: cair 2s linear forwards;
+  }
+  @keyframes cair {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+  <button onclick="festa()">CLIQUE AQUI 🎉</button>
+<script>
+  const cores = ['#ff4757','#ffa502','#2ed573','#1e90ff','#ff6b81'];
+  function festa() {
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('div');
+      c.className = 'confete';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = cores[Math.floor(Math.random() * cores.length)];
+      c.style.animationDuration = (1 + Math.random() * 2) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+</script>
+</body>
+</html>

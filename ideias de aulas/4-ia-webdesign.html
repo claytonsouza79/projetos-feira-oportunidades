@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>4 - IA no Web Design</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,sans-serif; }
+  body { min-height:100vh; background:#0a0a14; color:#fff; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .app { background:#14142b; border-radius:18px; padding:30px; max-width:520px; width:100%; box-shadow:0 0 40px rgba(124,58,237,.4); }
+  h1 { background:linear-gradient(90deg,#a78bfa,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:6px; }
+  p.sub { color:#94a3b8; margin-bottom:20px; font-size:14px; }
+  input { width:100%; padding:12px 14px; border-radius:10px; border:1px solid #312e81; background:#0a0a14; color:#fff; font-size:15px; margin-bottom:12px; }
+  button { width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(90deg,#7c3aed,#06b6d4); color:#fff; font-weight:bold; cursor:pointer; font-size:15px; }
+  button:hover { opacity:.9; }
+  #preview { margin-top:22px; border-radius:12px; padding:30px 20px; text-align:center; min-height:160px; display:flex; flex-direction:column; justify-content:center; transition:.4s; }
+  #preview h2 { font-size:28px; margin-bottom:8px; }
+  .tag { display:inline-block; background:rgba(255,255,255,.2); padding:4px 10px; border-radius:20px; font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <h1>🤖 IA Web Design</h1>
+    <p class="sub">Descreva o site e a IA gera uma paleta + título estilizado.</p>
+    <input id="prompt" placeholder="Ex: cafeteria aconchegante, loja gamer, estúdio fitness..." />
+    <button onclick="gerar()">Gerar Design ✨</button>
+    <div id="preview" style="background:#1e293b;">
+      <h2>Seu preview aparece aqui</h2>
+      <p>Digite uma ideia acima 👆</p>
+    </div>
+  </div>
+<script>
+  const paletas = {
+    cafe:    ['#3e2723','#a1887f','#fff8e1','☕ Aroma & Sabor'],
+    game:    ['#0f172a','#22d3ee','#facc15','🎮 Power Up'],
+    fitness: ['#064e3b','#10b981','#ecfdf5','💪 Move Fitness'],
+    moda:    ['#1f2937','#ec4899','#fce7f3','👗 Style Studio'],
+    tech:    ['#020617','#7c3aed','#e0e7ff','⚡ NextTech'],
+    natural: ['#14532d','#84cc16','#f7fee7','🌿 Verde Vida']
+  };
+  function gerar(){
+    const t = document.getElementById('prompt').value.toLowerCase();
+    let p = paletas.tech;
+    if(/caf|coff|padaria/.test(t)) p = paletas.cafe;
+    else if(/game|jogo|gamer/.test(t)) p = paletas.game;
+    else if(/fit|academ|treino|esporte/.test(t)) p = paletas.fitness;
+    else if(/moda|loja|roupa|beleza/.test(t)) p = paletas.moda;
+    else if(/natur|verde|eco|plant/.test(t)) p = paletas.natural;
+    const pv = document.getElementById('preview');
+    pv.style.background = `linear-gradient(135deg,${p[0]},${p[1]})`;
+    pv.style.color = p[2];
+    pv.innerHTML = `<h2>${p[3]}</h2><p>Paleta gerada pela IA</p><span class="tag">${p[0]} • ${p[1]} • ${p[2]}</span>`;
+  }
+</script>
+</body>
+</html>
